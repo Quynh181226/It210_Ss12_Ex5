@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách bác sĩ</title>
+</head>
+<body>
+<h2>Danh sách bác sĩ</h2>
+
+<form th:action="@{/doctors/search}" method="get">
+    <input type="text" name="phone" placeholder="Nhập số điện thoại">
+    <button type="submit">Tìm</button>
+</form>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Chuyên khoa</th>
+        <th>Kinh nghiệm</th>
+        <th>SĐT</th>
+        <th>Địa chỉ</th>
+        <th>Ngày vào làm</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.specialty}"></td>
+        <td th:text="${d.yearsOfExperience}"></td>
+        <td th:text="${d.phone}"></td>
+        <td th:text="${d.address}"></td>
+        <td th:text="${d.hireDate}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

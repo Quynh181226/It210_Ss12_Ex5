@@ -1,0 +1,42 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com'
+version = '0.0.1-SNAPSHOT'
+description = 'Ss12'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+//Trong Spring Boot, chúng ta thường không cần ghi version (ví dụ: 3.2.0) cho các thư viện thuộc hệ sinh thái Spring vì cơ chế BOM (Bill of Materials).
+//Sự đồng bộ: Spring Boot cung cấp một danh sách các thư viện đã được kiểm tra (test) kỹ lưỡng để đảm bảo chúng hoạt động hoàn hảo với nhau.
+//Quản lý tập trung: Khi bạn khai báo phiên bản cho Spring Boot Parent (trong Maven) hoặc dùng plugin io.spring.dependency-management (trong Gradle), hệ thống sẽ tự động áp dụng phiên bản tương ứng cho tất cả các "starter".
+//Lợi ích: Tránh xung đột phiên bản (Jar Hell) — tình trạng thư viện A cần thư viện C bản 1.0, nhưng thư viện B lại cần thư viện C bản 2.0.
+dependencies {
+	// 1. Fix cho Validation: Dung 'implementation' de dung duoc trong toan bo du an
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	// 2. Fix cho Lombok: Can khai bao dung 2 dong de annotation processor hoat dong
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// Cac thu vien khac
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
